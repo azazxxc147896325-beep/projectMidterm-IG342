@@ -1,0 +1,331 @@
+[
+  {
+    "name": "sparrow_01",
+    "species": "sparrow",
+    "sourceNode": "Rig",
+    "type": "skeletal",
+    "channels": 17
+  },
+  {
+    "name": "gecko_01",
+    "species": "gecko",
+    "sourceNode": "Rig.001",
+    "type": "skeletal",
+    "channels": 18
+  },
+  {
+    "name": "herring_01",
+    "species": "herring",
+    "sourceNode": "Rig.002",
+    "type": "skeletal",
+    "channels": 17
+  },
+  {
+    "name": "taipan_01",
+    "species": "taipan",
+    "sourceNode": "Rig.003",
+    "type": "skeletal",
+    "channels": 8
+  },
+  {
+    "name": "muskrat_01",
+    "species": "muskrat",
+    "sourceNode": "Rig.004",
+    "type": "skeletal",
+    "channels": 20
+  },
+  {
+    "name": "pudu_01",
+    "species": "pudu",
+    "sourceNode": "Rig.005",
+    "type": "skeletal",
+    "channels": 17
+  },
+  {
+    "name": "colobus_01",
+    "species": "colobus",
+    "sourceNode": "Rig.006",
+    "type": "skeletal",
+    "channels": 20
+  },
+  {
+    "name": "inkfish_01",
+    "species": "inkfish",
+    "sourceNode": "Rig.007",
+    "type": "skeletal",
+    "channels": 25
+  },
+  {
+    "name": "sparrow_02",
+    "species": "sparrow",
+    "sourceNode": "Rig.009",
+    "type": "skeletal",
+    "channels": 16
+  },
+  {
+    "name": "gecko_02",
+    "species": "gecko",
+    "sourceNode": "Rig.010",
+    "type": "skeletal",
+    "channels": 16
+  },
+  {
+    "name": "herring_02",
+    "species": "herring",
+    "sourceNode": "Rig.011",
+    "type": "skeletal",
+    "channels": 17
+  },
+  {
+    "name": "taipan_02",
+    "species": "taipan",
+    "sourceNode": "Rig.012",
+    "type": "skeletal",
+    "channels": 13
+  },
+  {
+    "name": "muskrat_02",
+    "species": "muskrat",
+    "sourceNode": "Rig.013",
+    "type": "skeletal",
+    "channels": 20
+  },
+  {
+    "name": "pudu_02",
+    "species": "pudu",
+    "sourceNode": "Rig.014",
+    "type": "skeletal",
+    "channels": 17
+  },
+  {
+    "name": "colobus_02",
+    "species": "colobus",
+    "sourceNode": "Rig.015",
+    "type": "skeletal",
+    "channels": 25
+  },
+  {
+    "name": "inkfish_02",
+    "species": "inkfish",
+    "sourceNode": "Rig.016",
+    "type": "skeletal",
+    "channels": 30
+  },
+  {
+    "name": "herring_03",
+    "species": "herring",
+    "sourceNode": "Rig.018",
+    "type": "skeletal",
+    "channels": 15
+  },
+  {
+    "name": "inkfish_03",
+    "species": "inkfish",
+    "sourceNode": "Rig.019",
+    "type": "skeletal",
+    "channels": 34
+  },
+  {
+    "name": "pudu_03",
+    "species": "pudu",
+    "sourceNode": "Rig.020",
+    "type": "skeletal",
+    "channels": 12
+  },
+  {
+    "name": "colobus_03",
+    "species": "colobus",
+    "sourceNode": "Rig.021",
+    "type": "skeletal",
+    "channels": 17
+  },
+  {
+    "name": "muskrat_03",
+    "species": "muskrat",
+    "sourceNode": "Rig.022",
+    "type": "skeletal",
+    "channels": 24
+  },
+  {
+    "name": "sparrow_03",
+    "species": "sparrow",
+    "sourceNode": "Rig.023",
+    "type": "skeletal",
+    "channels": 24
+  },
+  {
+    "name": "muskrat_04",
+    "species": "muskrat",
+    "sourceNode": "Rig.024",
+    "type": "skeletal",
+    "channels": 21
+  },
+  {
+    "name": "gecko_03",
+    "species": "gecko",
+    "sourceNode": "Rig.025",
+    "type": "skeletal",
+    "channels": 10
+  },
+  {
+    "name": "taipan_03",
+    "species": "taipan",
+    "sourceNode": "Rig.026",
+    "type": "skeletal",
+    "channels": 15
+  },
+  {
+    "name": "herring_04",
+    "species": "herring",
+    "sourceNode": "Rig.027",
+    "type": "skeletal",
+    "channels": 14
+  },
+  {
+    "name": "sparrow_04",
+    "species": "sparrow",
+    "sourceNode": "Sparrow_LOD1.004",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "gecko_04",
+    "species": "gecko",
+    "sourceNode": "Gecko_LOD1.003",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "herring_05",
+    "species": "herring",
+    "sourceNode": "Herring_LOD1.004",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "taipan_04",
+    "species": "taipan",
+    "sourceNode": "Taipan_LOD1.003",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "muskrat_05",
+    "species": "muskrat",
+    "sourceNode": "Muskrat_LOD1.004",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "pudu_04",
+    "species": "pudu",
+    "sourceNode": "Pudu_LOD1.003",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "colobus_04",
+    "species": "colobus",
+    "sourceNode": "Colobus_LOD1.003",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "inkfish_04",
+    "species": "inkfish",
+    "sourceNode": "Inkfish_LOD1.003",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "herring_06",
+    "species": "herring",
+    "sourceNode": "Herring_LOD1.005",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "inkfish_05",
+    "species": "inkfish",
+    "sourceNode": "Inkfish_LOD1.004",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "pudu_05",
+    "species": "pudu",
+    "sourceNode": "Pudu_LOD1.004",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "colobus_05",
+    "species": "colobus",
+    "sourceNode": "Colobus_LOD1.004",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "muskrat_06",
+    "species": "muskrat",
+    "sourceNode": "Muskrat_LOD1.005",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "sparrow_05",
+    "species": "sparrow",
+    "sourceNode": "Sparrow_LOD1.005",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "muskrat_07",
+    "species": "muskrat",
+    "sourceNode": "Muskrat_LOD1.006",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "gecko_05",
+    "species": "gecko",
+    "sourceNode": "Gecko_LOD1.004",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "herring_07",
+    "species": "herring",
+    "sourceNode": "Herring_LOD1.006",
+    "type": "morph",
+    "channels": 0
+  },
+  {
+    "name": "taipan_05",
+    "species": "taipan",
+    "sourceNode": "Taipan_LOD1.005",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "sparrow_06",
+    "species": "sparrow",
+    "sourceNode": "Sparrow_LOD1.006",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "colobus_06",
+    "species": "colobus",
+    "sourceNode": "Colobus_LOD1.005",
+    "type": "morph",
+    "channels": 1
+  },
+  {
+    "name": "gecko_06",
+    "species": "gecko",
+    "sourceNode": "Rig.028",
+    "type": "skeletal",
+    "channels": 14
+  }
+]
