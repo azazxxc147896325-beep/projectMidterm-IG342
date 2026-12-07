@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import Avatar from "../components/Avatar";
 import AnimatedBackground from "../components/AnimatedBackground";
+import FloatingPet from "../components/FloatingPet";
 import Icon from "../components/Icon";
 import Logo from "../components/Logo";
 import OnboardingDialog from "../components/OnboardingDialog";
@@ -10,6 +11,7 @@ import { getUnreadNotificationCount, subscribeToCollection } from "../services/a
 import { toAppUser } from "../utils/format";
 import { hasSeenOnboarding, markOnboardingSeen } from "../utils/localPreferences";
 import { useTheme } from "../contexts/ThemeContext";
+import { PetProvider } from "../contexts/PetContext";
 
 const linkClass = ({ isActive }) => `nav-link ${isActive ? "active" : ""}`;
 
@@ -39,8 +41,9 @@ export default function AppLayout() {
   const items = navItems.map((item) => item.to === "/notifications" ? { ...item, badge: unread } : item);
   const completeOnboarding = () => { markOnboardingSeen(); setShowOnboarding(false); };
   return (
-    <div className="app-shell">
+    <PetProvider><div className="app-shell">
       <AnimatedBackground />
+      <FloatingPet />
       {showOnboarding && <OnboardingDialog onComplete={completeOnboarding}/>} 
       <header className="mobile-header"><Logo /><div className="mobile-header-actions"><NavLink to="/notifications" className="header-action" aria-label={t("การแจ้งเตือน", "Notifications")}><Icon name="bell" />{unread > 0 && <b>{unread}</b>}</NavLink><NavLink to="/settings" className="header-action" aria-label={t("ตั้งค่า", "Settings")}><Icon name="settings" /></NavLink></div></header>
       <aside className="sidebar">
@@ -62,6 +65,6 @@ export default function AppLayout() {
         <footer>QuoteMate · กิตตินันท์ บุญคุ้ม · 66112126</footer>
       </aside>}
       <nav className="bottom-nav" aria-label={t("เมนูหลัก", "Main navigation")}>{items.map((item) => <NavLink key={item.to} to={item.to} className={linkClass} aria-label={item.label} title={item.label}><span><Icon name={item.icon} />{item.badge > 0 && <b>{item.badge}</b>}</span></NavLink>)}</nav>
-    </div>
+    </div></PetProvider>
   );
 }

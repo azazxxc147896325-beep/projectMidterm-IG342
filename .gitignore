@@ -8,6 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.npm-cache/
 dist
 dist-ssr
 *.local
@@ -30,3 +31,8 @@ dist-ssr
 
 # Firebase CLI runtime cache
 .firebase/
+supabase/.temp/
+supabase/.branches/
+artifacts/quirky-animals/
+artifacts/quirky-original/
+artifacts/clock-repaired/

@@ -1,0 +1,6 @@
+project_id = "quotemate"
+
+# Declare only the Firebase integration; preserve other hosted Auth settings.
+[auth.third_party.firebase]
+enabled = true
+project_id = "quotemate-7efa1"

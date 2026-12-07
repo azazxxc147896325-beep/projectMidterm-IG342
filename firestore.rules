@@ -7,6 +7,30 @@ service cloud.firestore {
       return signedIn() && get(/databases/$(database)/documents/posts/$(postId)).data.author_id == request.auth.uid;
     }
 
+    function petText(value, maxLength) { return value is string && value.size() <= maxLength; }
+    function petUrl(value) {
+      return petText(value, 2048) && (value == '' || value.matches('https?://.*'));
+    }
+    function validPet(userId) {
+      let pet = request.resource.data;
+      return pet.updatedAt == request.time
+        && ((pet.keys().hasOnly(['storagePath', 'updatedAt']) && pet.storagePath == '')
+          || (pet.keys().hasAll(['storagePath', 'updatedAt', 'name', 'animation', 'author', 'authorUrl', 'sourceUrl', 'license', 'licenseUrl', 'size'])
+            && pet.keys().hasOnly(['storagePath', 'updatedAt', 'name', 'animation', 'author', 'authorUrl', 'sourceUrl', 'license', 'licenseUrl', 'size'])
+            && pet.storagePath is string
+            && pet.storagePath.matches('^pets/' + userId + '/[a-f0-9-]{36}[.]glb$')
+            && petText(pet.name, 120) && pet.name.size() > 0
+            && petText(pet.animation, 200) && petText(pet.author, 200) && petText(pet.license, 200)
+            && petUrl(pet.authorUrl) && petUrl(pet.sourceUrl) && petUrl(pet.licenseUrl)
+            && pet.size is int && pet.size >= 20 && pet.size <= 20 * 1024 * 1024));
+    }
+
+    match /pets/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create, update: if signedIn() && request.auth.uid == userId && validPet(userId);
+      allow delete: if false;
+    }
+
     match /usernames/{username} {
       allow read: if true;
       allow create: if signedIn()
