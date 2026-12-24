@@ -17,7 +17,7 @@ import {
   where,
   writeBatch,
 } from "firebase/firestore";
-import { db } from "../lib/firebase";
+import { auth, db } from "../lib/firebase";
 
 const PAGE_SIZE = 8;
 const now = () => new Date().toISOString();
@@ -114,10 +114,12 @@ async function deleteReferences(references) {
 }
 
 export async function deletePost(postId) {
+  const uid = auth.currentUser?.uid;
+  if (!uid) throw new Error("กรุณาเข้าสู่ระบบก่อนลบโพสต์");
   const [comments, likes, notifications] = await Promise.all([
     getDocs(query(collection(db, "comments"), where("post_id", "==", postId))),
     getDocs(query(collection(db, "likes"), where("post_id", "==", postId))),
-    getDocs(query(collection(db, "notifications"), where("post_id", "==", postId))),
+    getDocs(query(collection(db, "notifications"), where("recipient_id", "==", uid), where("post_id", "==", postId))),
   ]);
   await deleteReferences([...comments.docs, ...likes.docs, ...notifications.docs].map((item) => item.ref));
   await deleteDoc(doc(db, "posts", postId));
