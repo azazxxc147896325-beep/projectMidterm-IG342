@@ -131,6 +131,10 @@ button{touch-action:manipulation}
 .appearance-modes button.active{background:var(--surface);border-color:var(--accent);color:var(--accent-dark)}
 .card-theme-theme,.composer-theme-theme{--card-bg:var(--accent-faint)}
 .card-theme-black,.composer-theme-black{--card-bg:#191c23;--ink:#f4f6fa;--muted:#b7c0ce;--line:#414957;color:var(--ink)}
+.card-theme-black .mini-comment p,.card-theme-black .comment-form input,.card-theme-black .post-editor textarea{background:#29313e;color:var(--ink);caret-color:currentColor}
+.card-theme-black .comment-form input::placeholder{color:var(--muted);opacity:1}
+.card-theme-black .comment-form button{color:#a6d5ff}
+.card-theme-black .comment-form input:focus-visible,.card-theme-black .post-editor textarea:focus-visible{outline:2px solid #a6d5ff;outline-offset:1px}
 :root[data-mode="dark"] :is(.card-theme-plain,.composer-theme-plain,.card-theme-theme,.composer-theme-theme){--card-bg:color-mix(in srgb,var(--accent) 9%,var(--surface))}
 :root[data-mode="dark"] :is(.card-theme-mint,.composer-theme-mint){--card-bg:#18392f}
 :root[data-mode="dark"] :is(.card-theme-blue,.composer-theme-blue){--card-bg:#1e3048}
