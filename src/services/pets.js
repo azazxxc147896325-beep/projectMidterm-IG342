@@ -81,7 +81,15 @@ export function subscribePet(userId, onChange, onError) {
         sourceUrl: safeCreditUrl(data.sourceUrl), authorUrl: safeCreditUrl(data.authorUrl), licenseUrl: safeCreditUrl(data.licenseUrl),
       });
     } catch (error) {
-      if (!stopped && version === sequence) { pendingPath = ""; pendingDownload = null; onError(error); }
+      if (stopped || version !== sequence) return;
+      pendingPath = "";
+      pendingDownload = null;
+      if (error?.code === "pet/storage-not-found") {
+        release();
+        onChange(null);
+      } else {
+        onError(error);
+      }
     }
   }, (error) => { ++sequence; if (!stopped) onError(error); });
   return () => { stopped = true; ++sequence; release(); unsubscribe(); };

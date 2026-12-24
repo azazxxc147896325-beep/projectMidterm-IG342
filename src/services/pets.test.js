@@ -30,6 +30,29 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("cloud pet persistence", () => {
+  it("uses the default pet when a saved model is missing without changing cloud data", async () => {
+    mock.download.mockResolvedValueOnce({ error: { statusCode: "404" } });
+    const next = vi.fn(), error = vi.fn();
+    const off = subscribePet("owner", next, error);
+    await mock.listeners[0].next({ data: () => ({ storagePath: oldPath }) });
+    expect(next).toHaveBeenCalledWith(null);
+    expect(error).not.toHaveBeenCalled();
+    expect(mock.transaction).not.toHaveBeenCalled();
+    expect(mock.remove).not.toHaveBeenCalled();
+    await mock.listeners[0].next({ data: () => ({ storagePath: oldPath }) });
+    expect(next).toHaveBeenLastCalledWith(expect.objectContaining({ src: "blob:pet-preview" }));
+    off();
+  });
+
+  it("still reports denied model downloads", async () => {
+    mock.download.mockResolvedValueOnce({ error: { status: 403 } });
+    const error = vi.fn();
+    const off = subscribePet("owner", vi.fn(), error);
+    await mock.listeners[0].next({ data: () => ({ storagePath: oldPath }) });
+    expect(error).toHaveBeenCalledWith(expect.objectContaining({ code: "pet/storage-forbidden" }));
+    off();
+  });
+
   it("changes only the animation on the same saved model without uploading again", async () => {
     await setPetAnimation("owner", oldPath, "run");
     expect(mock.update).toHaveBeenCalledWith("owner", { animation: "run", updatedAt: "timestamp" });
