@@ -34,10 +34,10 @@ Supabase Free มีพื้นที่ไฟล์และโควตาร
 ใช้ session ที่ล็อกอินด้วย `npx supabase@3.4.0 login` แล้วตรวจความต่างก่อนนำ config ที่ระบุเฉพาะ Firebase integration ขึ้นโปรเจกต์:
 
 ```powershell
-npx supabase@3.4.0 config diff --remote=rexlcxidaqmtbdvnxuhy
-npx supabase@3.4.0 config push --remote=rexlcxidaqmtbdvnxuhy --yes
-npx supabase@3.4.0 db query --remote=rexlcxidaqmtbdvnxuhy --file supabase/pet-storage.sql --yes
-npx supabase@3.4.0 db query --remote=rexlcxidaqmtbdvnxuhy --file supabase/check-pet-storage.sql --yes
+npx supabase@3.4.0 config diff --remote=cnmfmxteuorzyfxogira
+npx supabase@3.4.0 config push --remote=cnmfmxteuorzyfxogira --yes
+npx supabase@3.4.0 db query --remote=cnmfmxteuorzyfxogira --file supabase/pet-storage.sql --yes
+npx supabase@3.4.0 db query --remote=cnmfmxteuorzyfxogira --file supabase/check-pet-storage.sql --yes
 ```
 
 ใช้ SQL โดยตรงเพราะโปรเจกต์มี migration history เดิมที่ไม่ได้อยู่ใน repository นี้ ไม่แก้หรือ reset ประวัติเดิม การตรวจด้านบนยืนยัน bucket และเงื่อนไขเจ้าของใน SQL แต่ยังต้องทดสอบผ่าน Firebase ID token จริงและข้ามเครื่อง
